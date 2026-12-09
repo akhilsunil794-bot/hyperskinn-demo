@@ -13,7 +13,10 @@ jobs:
         with: { distribution: temurin, java-version: 17 }
       - run: npm install
       - run: npx cap add android
-      - run: npx cap sync android
+      -- name: Prepare web assets
+  run: |
+    mkdir -p www
+    cp index.html three.min.js www/
       - name: Landscape + fullscreen
         run: |
           sed -i 's/<activity/<activity android:screenOrientation="sensorLandscape"/' android/app/src/main/AndroidManifest.xml
